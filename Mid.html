@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Pharmacology MCQ Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .settings-panel {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .settings-panel h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-size: 24px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        select:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .test-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            display: none;
+        }
+        
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e1e8ed;
+        }
+        
+        .timer {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e74c3c;
+            background: #fdedec;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+        
+        .progress-info {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .question:hover {
+            border-color: #3498db;
+            box-shadow: 0 2px 8px rgba(52, 152, 219, 0.1);
+        }
+        
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: #2c3e50;
+            line-height: 1.5;
+        }
+        
+        .ai-generated {
+            display: inline-block;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 15px;
+            margin-left: 12px;
+            vertical-align: middle;
+            font-weight: 600;
+        }
+        
+        .options {
+            margin-left: 10px;
+        }
+        
+        .option {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            padding: 8px;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #f8f9fa;
+        }
+        
+        input[type="radio"] {
+            margin-right: 12px;
+            margin-top: 4px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .option-label {
+            min-width: 30px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .option-text {
+            flex: 1;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e1e8ed;
+        }
+        
+        .submit-btn {
+            display: block;
+            margin: 30px auto;
+            padding: 16px 40px;
+            font-size: 18px;
+            background: linear-gradient(135deg, #27ae60, #219653);
+        }
+        
+        .results-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            display: none;
+        }
+        
+        .results-header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+        
+        .score {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+        
+        .correct {
+            color: #27ae60;
+        }
+        
+        .incorrect {
+            color: #e74c3c;
+        }
+        
+        .unanswered {
+            color: #f39c12;
+        }
+        
+        .result-item {
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid;
+        }
+        
+        .correct-answer {
+            background-color: #e8f8ef;
+            border-left-color: #27ae60;
+        }
+        
+        .wrong-answer {
+            background-color: #fdedec;
+            border-left-color: #e74c3c;
+        }
+        
+        .unanswered-question {
+            background-color: #fef9e7;
+            border-left-color: #f39c12;
+        }
+        
+        .explanation {
+            margin-top: 15px;
+            font-style: italic;
+            color: #555;
+            padding: 12px;
+            background: white;
+            border-radius: 6px;
+            border-left: 3px solid #3498db;
+        }
+        
+        .restart-btn {
+            display: block;
+            margin: 30px auto;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background-color: #ecf0f1;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            width: 0%;
+            transition: width 0.5s;
+            border-radius: 6px;
+        }
+        
+        .page-info {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 18px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .graph-container {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e1e8ed;
+        }
+        
+        .graph-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #6c757d;
+        }
+        
+        .error-page {
+            display: none;
+            text-align: center;
+            padding: 50px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .error-code {
+            font-size: 120px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+        
+        .error-message {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        .time-warning {
+            color: #e74c3c;
+            font-weight: bold;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Advanced Pharmacology MCQ Test</h1>
+            <p>Comprehensive Assessment of Pharmacokinetics and Pharmacodynamics</p>
+        </header>
+        
+        <!-- Settings Panel -->
+        <div class="settings-panel" id="settingsPanel">
+            <h2>Test Configuration</h2>
+            <div class="form-group">
+                <label for="questionCount">Number of Questions:</label>
+                <select id="questionCount">
+                    <option value="10">10 Questions (5 minutes)</option>
+                    <option value="20">20 Questions (10 minutes)</option>
+                    <option value="30">30 Questions (15 minutes)</option>
+                    <option value="50">50 Questions (25 minutes)</option>
+                    <option value="100">All 100 Questions (50 minutes)</option>
+                </select>
+            </div>
+            <button id="startTest">Start Test</button>
+        </div>
+        
+        <!-- Test Container -->
+        <div class="test-container" id="testContainer">
+            <div class="test-header">
+                <div class="timer" id="timer">Time: 50:00</div>
+                <div class="progress-info" id="progressInfo">Question 1 of 100</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+            <div class="page-info" id="pageInfo">Page 1 of 10</div>
+            <div id="questionsList">
+                <!-- Questions will be inserted here by JavaScript -->
+            </div>
+            <div class="navigation">
+                <button id="prevPage" style="display: none;">← Previous</button>
+                <button id="nextPage">Next →</button>
+            </div>
+            <button class="submit-btn" id="submitTest" style="display: none;">Submit Test</button>
+        </div>
+        
+        <!-- Results Container -->
+        <div class="results-container" id="resultsContainer">
+            <div class="results-header">
+                <h2>Test Results</h2>
+            </div>
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-value" id="correctCount">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="incorrectCount">0</div>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="unansweredCount">0</div>
+                    <div class="stat-label">Unanswered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="scorePercent">0%</div>
+                    <div class="stat-label">Score</div>
+                </div>
+            </div>
+            <div id="resultsList">
+                <!-- Results will be inserted here by JavaScript -->
+            </div>
+            <button class="restart-btn" id="restartTest">Take Another Test</button>
+        </div>
+        
+        <!-- Error 404 Page -->
+        <div class="error-page" id="errorPage">
+            <div class="error-code">404</div>
+            <div class="error-message">Time's Up! Test Session Expired</div>
+            <p>The allocated time for this test has ended. Please restart the test to continue.</p>
+            <button class="restart-btn" onclick="location.reload()">Restart Test</button>
+        </div>
+    </div>
+
+    <script>
+        // Complete Question Pool with 100 questions
+        const questionPool = [
+            // Questions 1-20 (Core Pharmacology)
+            {
+                id: 1,
+                text: "The loading dose of the drug depends on:",
+                options: [
+                    "Area under the plasma drug concentration versus time curve (AUC)",
+                    "Percentage of the drug bound to plasma proteins",
+                    "Fraction of drug excreted unchanged in the urine",
+                    "Total body clearance of the drug",
+                    "Apparent volume of distribution and desired drug concentration in plasma"
+                ],
+                correctAnswer: 4,
+                explanation: "Loading dose = (Vd × desired plasma concentration) / F, where Vd is volume of distribution and F is bioavailability. This rapidly achieves therapeutic concentrations."
+            },
+            {
+                id: 2,
+                text: "Regarding first order kinetics - all of the following are true EXCEPT?",
+                options: [
+                    "First order kinetics apply to exponential processes",
+                    "First order kinetics is more common than zero order kinetics",
+                    "First order kinetics result in steady state concentrations after multiple dosing",
+                    "First order kinetics generally apply to drugs with toxic dose",
+                    "First order kinetics means rate of reaction is proportional to concentration"
+                ],
+                correctAnswer: 3,
+                explanation: "First-order kinetics apply to most drugs at therapeutic doses. Zero-order kinetics (saturation kinetics) occur with drugs that have narrow therapeutic windows or at toxic doses."
+            },
+            {
+                id: 3,
+                text: "Genetic variability in pharmacokinetics among individuals are observed if the drug is eliminated by?",
+                options: [
+                    "Glomerular filtration",
+                    "First order and zero order elimination detected",
+                    "Tubular secretion",
+                    "Hepatic metabolism",
+                    "Distal tubular"
+                ],
+                correctAnswer: 3,
+                explanation: "Hepatic metabolism shows significant genetic variability due to polymorphisms in drug-metabolizing enzymes (CYP450 family), leading to differences in drug clearance."
+            },
+            {
+                id: 4,
+                text: "Distribution of drugs to specific tissues?",
+                options: [
+                    "Is increased for drugs that are strongly bound to plasma proteins",
+                    "Is independent on tissue blood flow",
+                    "Is independent on the drug solubility in that tissue",
+                    "Has no effect on the half-life of the drug",
+                    "Depends on the unbound drug concentration gradient between blood and tissue"
+                ],
+                correctAnswer: 4,
+                explanation: "Drug distribution depends on the concentration gradient of free (unbound) drug, tissue perfusion, drug lipophilicity, and binding to tissue components."
+            },
+            {
+                id: 5,
+                text: "Mostly, metabolic transformation through conjugation reaction results in ______ of the substance biological activity?",
+                options: [
+                    "No change",
+                    "Increase",
+                    "Decrease"
+                ],
+                correctAnswer: 2,
+                explanation: "Conjugation reactions (glucuronidation, sulfation) increase drug hydrophilicity and promote excretion, thereby decreasing biological activity, though some prodrugs are activated."
+            },
+            {
+                id: 6,
+                text: "Which type of drugs cannot easily cross the cell membrane?",
+                options: [
+                    "Hydrophilic drugs",
+                    "All of them",
+                    "Lipid soluble",
+                    "Non-ionized drugs",
+                    "Hydrophobic drugs"
+                ],
+                correctAnswer: 0,
+                explanation: "Hydrophilic (water-soluble) drugs have difficulty crossing lipid-rich cell membranes, while lipophilic drugs diffuse readily across biological membranes."
+            },
+            {
+                id: 7,
+                text: "Regarding chloramphenicol metabolism, the drug is risky for which of the following patients?",
+                options: [
+                    "kidney disease",
+                    "Geriatric's",
+                    "Neonate's",
+                    "Heart failure",
+                    "Adult males"
+                ],
+                correctAnswer: 2,
+                explanation: "Neonates have immature glucuronidation systems and cannot efficiently conjugate chloramphenicol, leading to gray baby syndrome due to drug accumulation."
+            },
+            {
+                id: 8,
+                text: "The initial distribution of a drug into tissue is determined chiefly by the?",
+                options: [
+                    "Plasma protein binding of the drug",
+                    "Stomach emptying time",
+                    "GFR",
+                    "Affinity of the drug for tissue",
+                    "Rate of blood flow to tissue"
+                ],
+                correctAnswer: 4,
+                explanation: "Initial drug distribution is perfusion-limited and depends on blood flow to tissues. Highly perfused organs (brain, heart, kidneys) receive drug first."
+            },
+            {
+                id: 9,
+                text: "The correct statement concerning Volume of distribution is?",
+                options: [
+                    "Is measured in mg/L",
+                    "Is proportional to half life",
+                    "Is used to work out the maintenance dose",
+                    "Is inversely proportional to clearance"
+                ],
+                correctAnswer: 1,
+                explanation: "Half-life (t½) = 0.693 × Vd / CL, so Vd is directly proportional to half-life when clearance is constant."
+            },
+            {
+                id: 10,
+                text: "The onset time for a drug given orally is the time for the drug to?",
+                options: [
+                    "Reach the peak plasma drug concentration",
+                    "Reach the MTC",
+                    "Begin to be absorbed from the small intestine",
+                    "Reach the MEC",
+                    "Begin to be eliminated from the body"
+                ],
+                correctAnswer: 3,
+                explanation: "Onset time is when drug concentration first reaches the Minimum Effective Concentration (MEC) to produce therapeutic effect."
+            },
+            {
+                id: 11,
+                text: "Which of the following types of drugs will have high oral bioavailability?",
+                options: [
+                    "largely hydrophobic, yet soluble in aqueous solutions",
+                    "Insulin and Penicillin C highly orally absorption",
+                    "Highly hydrophilic drugs",
+                    "Drugs with high first-pass metabolism",
+                    "Drugs that are P-glycoprotein substrate"
+                ],
+                correctAnswer: 0,
+                explanation: "Drugs need both lipophilicity to cross membranes and some aqueous solubility for dissolution. Extremes of either property reduce bioavailability."
+            },
+            {
+                id: 12,
+                text: "Oral administration of enteric coated drug is used for drugs that are sensitive to ___ pH, and this means that the drugs will absorbed in the ___?",
+                options: [
+                    "Basic; Small intestine",
+                    "Acidic; Stomach",
+                    "Basic; Stomach",
+                    "Acidic; Small intestine"
+                ],
+                correctAnswer: 3,
+                explanation: "Enteric coatings resist gastric acid but dissolve in the basic pH of the small intestine, protecting acid-labile drugs from stomach degradation."
+            },
+            {
+                id: 13,
+                text: "The half-life of the drug eliminated by first order elimination kinetics will be longer in an individual who have an?",
+                options: [
+                    "Increased volume distribution or increased clearance",
+                    "Decreased volume distribution or decreased clearance",
+                    "Decreased volume distribution or increased clearance",
+                    "Increased volume distribution or decreased clearance"
+                ],
+                correctAnswer: 3,
+                explanation: "t½ = 0.693 × Vd / CL. Larger Vd or smaller CL both increase half-life and prolong drug action."
+            },
+            {
+                id: 14,
+                text: "All the following factors affect Half-life (t½) of the drug EXCEPT?",
+                options: [
+                    "Time of drug absorption",
+                    "Concentration of a drug in plasma",
+                    "Biotransformation",
+                    "Rate of drug elimination"
+                ],
+                correctAnswer: 0,
+                explanation: "Half-life depends on volume of distribution and clearance (t½ = 0.693 × Vd / CL). Absorption time doesn't directly affect elimination half-life."
+            },
+            {
+                id: 15,
+                text: "A drug with first-order elimination used as a single dose, it has a half-life of 12 hours. What percentage of the dose remains in the body after 1 days?",
+                options: [
+                    "75 %",
+                    "25 %",
+                    "50 %",
+                    "12.5 %",
+                    "87.5 %"
+                ],
+                correctAnswer: 1,
+                explanation: "After 1 day (24 hours = 2 half-lives), drug remaining = (1/2)^2 = 25% of original dose."
+            },
+            {
+                id: 16,
+                text: "Application of pharmacological information to prevent or treat a disease is known as?",
+                options: [
+                    "Pharmacodynamics",
+                    "Pharmacokinetics",
+                    "Pharmacogenomics",
+                    "Pharmacotherapeutics"
+                ],
+                correctAnswer: 3,
+                explanation: "Pharmacotherapeutics involves using drug knowledge for disease treatment, while pharmacodynamics studies drug effects and pharmacokinetics studies drug movement."
+            },
+            {
+                id: 17,
+                text: "If the rate of drug elimination is reduced because of impaired renal function, the?",
+                options: [
+                    "Half-life and time required to reach steady state plasma levels will be increased",
+                    "Half-life will be increased and time required to reach steady state plasma levels will be decreased",
+                    "Half-life will be increased and time required to reach steady state plasma levels will be increased",
+                    "None of them",
+                    "Half-life and time required to reach steady state plasma levels will be decreased"
+                ],
+                correctAnswer: 2,
+                explanation: "Reduced clearance increases half-life and prolongs time to reach steady state (takes ~5 half-lives to reach steady state)."
+            },
+            {
+                id: 18,
+                text: "Drugs that show nonlinear pharmacokinetics have which property?",
+                options: [
+                    "Both low and high doses follow first-order elimination kinetics",
+                    "The steady-state drug concentration increases in direct proportion to the dosing rate",
+                    "The elimination half-life (t½) increases as the administered dose increases",
+                    "The area under the plasma drug concentration versus time curve (AUC) increases in direct proportion to an increase in the administered dose",
+                    "A constant ratio of drug metabolites is formed as the administered dose increases"
+                ],
+                correctAnswer: 2,
+                explanation: "In nonlinear kinetics, elimination pathways become saturated, causing half-life to increase with dose as clearance decreases."
+            },
+            {
+                id: 19,
+                text: "Which of the following represents the calculation for a maintenance dose?",
+                options: [
+                    "Cp * CL/F",
+                    "Cp * Vd/F",
+                    "0.7 * Vd /t½",
+                    "Amount of drug in body/drug plasma concentration"
+                ],
+                correctAnswer: 0,
+                explanation: "Maintenance dose = (Target concentration × Clearance) / Bioavailability. This replaces drug eliminated during dosing interval."
+            },
+            {
+                id: 20,
+                text: "The relative bioavailability of a drug product can be determined by comparing which of the following values to similar control drug values?",
+                options: [
+                    "Elimination rate constant",
+                    "Peak blood drug concentration",
+                    "AUCs",
+                    "AUC and elimination rate constant",
+                    "All of them"
+                ],
+                correctAnswer: 2,
+                explanation: "Relative bioavailability = (AUC test / AUC reference) × 100%. AUC reflects total drug exposure regardless of absorption rate."
+            },
+            // Questions 21-40 (Pharmacokinetics & Metabolism)
+            {
+                id: 21,
+                text: "Plasma drug concentration and its half-life will increase as result of?",
+                options: [
+                    "Abstraction of the urine to weak acid drug in distal tubular",
+                    "Competition between drugs and inhibiting the tubular secretions at proximal tubular",
+                    "Acidification of the urine to weak bare drug in proximal tubular",
+                    "Competition between drugs and inhibiting the tubular secretions at distal tubular"
+                ],
+                correctAnswer: 1,
+                explanation: "Competitive inhibition of tubular secretion (e.g., probenecid with penicillin) reduces renal clearance, increasing plasma levels and half-life."
+            },
+            {
+                id: 22,
+                text: "What is the time needed to reach 75% of steady state concentration of paracetamol (note: the elimination half-life for paracetamol is 3 hours)?",
+                options: [
+                    "9.9 hr",
+                    "3 hr",
+                    "12 hr",
+                    "18 hr",
+                    "6 hr"
+                ],
+                correctAnswer: 4,
+                explanation: "Time to reach certain % of steady state = n × t½, where n = -ln(1-fraction). For 75%, n = -ln(0.25) = 1.39, so time = 1.39 × 3 = 4.17 ≈ 2 half-lives = 6 hours."
+            },
+            {
+                id: 23,
+                text: "If you want to enhance urine elimination of a drug that has a formula of (HB-) you need to make the urine?",
+                options: [
+                    "More alkaline",
+                    "More acidic",
+                    "Urine pH of no effect"
+                ],
+                correctAnswer: 0,
+                explanation: "For weak acids (HB-), alkaline urine promotes ionization, reducing tubular reabsorption and enhancing renal elimination (ion trapping)."
+            },
+            {
+                id: 24,
+                text: "Regarding renal excretion, the following are with importance to be considered?",
+                options: [
+                    "Re-absorption in distal tubules",
+                    "Extent of plasma protein binding of drugs",
+                    "Glomerular filtration rate",
+                    "Active renal tubular reabsorption",
+                    "All of them"
+                ],
+                correctAnswer: 4,
+                explanation: "All factors affect renal excretion: GFR determines filtration, protein binding affects filtered amount, and tubular processes modify final excretion."
+            },
+            {
+                id: 25,
+                text: "All of the following statements about plasma protein binding of a drug are true except?",
+                options: [
+                    "Displacement of a drug from plasma protein binding sites makes more free drug available for glomerular filtration",
+                    "Displacement of a drug from plasma protein binding sites results in a transient increased volume of distribution (Vd)",
+                    "Albumin is the major protein involved in protein binding of drugs",
+                    "Displacement of a potent drug that is normally 95% bound may cause toxicity",
+                    "Drugs that are highly bound to plasma proteins generally have a greater VD compared with drugs that are highly bound to tissue proteins"
+                ],
+                correctAnswer: 4,
+                explanation: "Drugs highly bound to plasma proteins typically have smaller Vd as they're confined to vascular space, while tissue-bound drugs have larger Vd."
+            },
+            {
+                id: 26,
+                text: "The most important factor which rules diffusion of drugs across capillaries in the brain is?",
+                options: [
+                    "Blood flow through the capillary",
+                    "pH of the medium",
+                    "Lipid solubility of the drug",
+                    "pKa value of the drug"
+                ],
+                correctAnswer: 2,
+                explanation: "The blood-brain barrier requires high lipid solubility for passive diffusion. Blood flow affects delivery but lipid solubility determines penetration."
+            },
+            {
+                id: 27,
+                text: "Infection by which one of the following bacteria is most likely to elicit granulomatous inflammation?",
+                options: [
+                    "Escherichia coli",
+                    "Mycobacterium tuberculosis",
+                    "Staphylococcus aureus",
+                    "Neisseria gonorrhoeae"
+                ],
+                correctAnswer: 1,
+                explanation: "Mycobacterium tuberculosis typically causes granulomatous inflammation as the immune system walls off the persistent intracellular bacteria."
+            },
+            {
+                id: 28,
+                text: "Each of the following statements concerning lysogeny is correct EXCEPT?",
+                options: [
+                    "Viral DNA is integrated into bacterial DNA",
+                    "Viral genes replicate independently of bacterial genes",
+                    "Viral genes responsible for lysis are repressed",
+                    "Some lysogenic bacteriophage encode toxins that cause human disease"
+                ],
+                correctAnswer: 1,
+                explanation: "In lysogeny, viral DNA integrates into bacterial chromosome and replicates with it, not independently. Viral lysis genes are repressed during lysogeny."
+            },
+            {
+                id: 29,
+                text: "Advantage of sublingual route include the following except?",
+                options: [
+                    "Its usefulness is limited to treat local conditions",
+                    "splitting out the tablet can terminate its action",
+                    "All of them",
+                    "It has a rapid onset of action",
+                    "It avoids first pass hepatic metabolism"
+                ],
+                correctAnswer: 0,
+                explanation: "Sublingual route is excellent for systemic delivery, not just local conditions. It provides rapid onset and bypasses first-pass metabolism."
+            },
+            {
+                id: 30,
+                text: "Active transport differs from facilitated transport by the following, except?",
+                options: [
+                    "All of them",
+                    "It is against concentration gradient",
+                    "Need of carrier and energy",
+                    "Energy is required",
+                    "Carrier is involved"
+                ],
+                correctAnswer: 4,
+                explanation: "Both active and facilitated transport require carrier proteins. The key difference is active transport requires energy and moves against gradient."
+            },
+            // Questions 31-50 (Routes of Administration & Drug Properties)
+            {
+                id: 31,
+                text: "If a drug is injected into A, what route of administration would that be?",
+                options: [
+                    "Intramuscular",
+                    "Dermal",
+                    "Sublingual",
+                    "Subcutaneous"
+                ],
+                correctAnswer: 3,
+                explanation: "Based on anatomical diagrams, injection into the subcutaneous tissue layer is typically represented as route A.",
+                hasGraph: true
+            },
+            {
+                id: 32,
+                text: "Controlled Substances refer to formulations that results is slow release to give longer duration of effect",
+                options: [
+                    "True",
+                    "False"
+                ],
+                correctAnswer: 1,
+                explanation: "Controlled substances refer to drugs with abuse potential that are regulated, not specifically slow-release formulations."
+            },
+            {
+                id: 33,
+                text: "Which of the following routes of administration comes with the lowest infection risk?",
+                options: [
+                    "Subcutaneous",
+                    "Intradermal",
+                    "Intravenous",
+                    "Intramuscular",
+                    "Oral"
+                ],
+                correctAnswer: 4,
+                explanation: "Oral administration has the lowest infection risk as it bypasses needle use and maintains skin integrity."
+            },
+            {
+                id: 34,
+                text: "Biological barriers to drugs include all except:",
+                options: [
+                    "Capillary walls",
+                    "Cell membranes",
+                    "Placenta",
+                    "Renal tubules"
+                ],
+                correctAnswer: 3,
+                explanation: "Renal tubules are sites of drug elimination, not barriers to drug distribution like cell membranes, capillary walls, and placenta."
+            },
+            {
+                id: 35,
+                text: "N-methyl-3-phenyl-3-[4-(trifluoromethyl)phenoxy]propan-1-amine, also called Fluoxetine, is an antidepressant drug manufactured by the company Eli Illy under the name Prozac and by the company Dar Al Dawaa under the name Anxetin, when communicating with other medical professionals , which one of its names should you use?",
+                options: [
+                    "N-methyl-3-phenyl-3-[4-(trifluoromethyl)phenoxy]propan-1-amine",
+                    "Prozac",
+                    "Anxetin",
+                    "Fluoxetine"
+                ],
+                correctAnswer: 3,
+                explanation: "The generic name (Fluoxetine) should be used for professional communication to avoid confusion with multiple brand names."
+            },
+            {
+                id: 36,
+                text: "Insulin (as a protein) is better administered via the subcutaneous route because it can be destroyed in the digestive tract:",
+                options: [
+                    "False",
+                    "True"
+                ],
+                correctAnswer: 1,
+                explanation: "Insulin is a protein that would be degraded by digestive enzymes if taken orally, so subcutaneous injection bypasses this destruction."
+            },
+            {
+                id: 37,
+                text: "Enteric coated preparations are used when the drug irritates the stomach:",
+                options: [
+                    "False",
+                    "True"
+                ],
+                correctAnswer: 1,
+                explanation: "Enteric coatings protect drugs from stomach acid and prevent gastric irritation by releasing the drug in the intestine."
+            },
+            {
+                id: 38,
+                text: "Medications taken by intravenous route are potentially more dangerous than those taken intramuscularly",
+                options: [
+                    "True",
+                    "False"
+                ],
+                correctAnswer: 0,
+                explanation: "IV administration delivers drug directly into circulation, making effects immediate and irreversible, increasing potential for serious adverse effects."
+            },
+            {
+                id: 39,
+                text: "Which of the following routes of drug administration is most likely to lead to the first-pass effect?",
+                options: [
+                    "Oral",
+                    "Sublingual",
+                    "Intramuscular",
+                    "Intravenous"
+                ],
+                correctAnswer: 0,
+                explanation: "Oral administration subjects drugs to first-pass metabolism in the liver before reaching systemic circulation."
+            },
+            {
+                id: 40,
+                text: "Intravenous injections are more suitable for oily solutions:",
+                options: [
+                    "True",
+                    "False"
+                ],
+                correctAnswer: 1,
+                explanation: "Oily solutions should not be given IV due to risk of embolism; they are better suited for IM injection."
+            },
+            // Questions 41-60 (Pharmacodynamics & Receptors)
+            {
+                id: 41,
+                text: "Parenteral administration:",
+                options: [
+                    "Generally results in a less accurate dosage than oral administration",
+                    "Cannot be used with unconsciousness patients",
+                    "Is too slow for emergency use",
+                    "Usually produces a more rapid response than oral administration"
+                ],
+                correctAnswer: 3,
+                explanation: "Parenteral routes (IV, IM, SC) bypass GI absorption barriers, typically producing faster onset of action than oral administration."
+            },
+            {
+                id: 42,
+                text: "which of the following does not affect the choice of route of administration:",
+                options: [
+                    "Extent of protein binding of the drug in the blood",
+                    "patient dislike of the taste",
+                    "how rapidly the therapeutic effect needs to be reached",
+                    "Stability of the Drug in the stomach"
+                ],
+                correctAnswer: 0,
+                explanation: "Protein binding affects drug distribution and elimination but doesn't directly influence route selection, unlike absorption, stability, and patient factors."
+            },
+            {
+                id: 43,
+                text: "Pick out the parenteral route of medicinal agent administration:",
+                options: [
+                    "Sublingual",
+                    "Rectal",
+                    "Inhalation",
+                    "Oral"
+                ],
+                correctAnswer: 2,
+                explanation: "Inhalation is considered a parenteral route as it bypasses the gastrointestinal tract for systemic drug delivery."
+            },
+            {
+                id: 44,
+                text: "Intramuscular injection of a depot formulation can be painful to the patient:",
+                options: [
+                    "False",
+                    "True"
+                ],
+                correctAnswer: 1,
+                explanation: "Depot formulations often contain larger volumes or special vehicles that can cause discomfort at the injection site."
+            },
+            {
+                id: 45,
+                text: "Choose the feature of the sublingual route:",
+                options: [
+                    "A drug can be administrated in a wide range of doses",
+                    "A drug is exposed to more prominent liver metabolism",
+                    "Pretty fast absorption",
+                    "A drug is exposed to gastric secretion"
+                ],
+                correctAnswer: 2,
+                explanation: "Sublingual administration provides rapid absorption through the oral mucosa, bypassing first-pass metabolism."
+            },
+            {
+                id: 46,
+                text: "The best time to administer an enteric coated formulation is after a meal",
+                options: [
+                    "True",
+                    "False"
+                ],
+                correctAnswer: 1,
+                explanation: "Enteric coated formulations should typically be taken on an empty stomach to ensure proper transit and dissolution in the intestine."
+            },
+            {
+                id: 47,
+                text: "A graph of theoretical dose- response curves for different types of actions of drugs at receptor's represent, what is the true statement?",
+                options: [
+                    "B= Partial agonist, C=Antagonist",
+                    "A= Full agonist, D= Antagonist",
+                    "D=Inverse agonist, B= Antagonist",
+                    "A=Full agonist, B = Antagonist",
+                    "C= Antagonist, D= Partial agonist"
+                ],
+                correctAnswer: 1,
+                explanation: "In standard dose-response curves, full agonists show the highest efficacy curve, while antagonists show no efficacy (flat line).",
+                hasGraph: true
+            },
+            {
+                id: 48,
+                text: "Which of the following terms best describes an antagonist that interacts directly with the agonist and not with the receptor?",
+                options: [
+                    "Physiological antagonist",
+                    "Partial agonist",
+                    "Chemical antagonist",
+                    "Noncompetitive antagonist",
+                    "Pharmacological antagonist"
+                ],
+                correctAnswer: 2,
+                explanation: "Chemical antagonists bind directly to agonists (neutralizing them) rather than binding to receptors."
+            },
+            {
+                id: 49,
+                text: "Non-competitive antagonist?",
+                options: [
+                    "None of them",
+                    "Decreases the maximum response and efficacy to an agonist",
+                    "Shifts the dose –response curve of an agonist to the right",
+                    "Alters the mechanism of action of an agonist",
+                    "Alters the potency of an agonist"
+                ],
+                correctAnswer: 1,
+                explanation: "Non-competitive antagonists reduce the maximal response (efficacy) by binding irreversibly or allosterically to receptors."
+            },
+            {
+                id: 50,
+                text: "Which of the following provides information about the variation in sensitivity to a drug within a population studied?",
+                options: [
+                    "Maximal efficacy",
+                    "Quantal dose-response curve",
+                    "Graded dose-response curve",
+                    "Therapeutic index",
+                    "Potency"
+                ],
+                correctAnswer: 1,
+                explanation: "Quantal dose-response curves show the distribution of responses in a population, indicating variation in drug sensitivity."
+            },
+            // Questions 51-70 (Drug-Receptor Interactions)
+            {
+                id: 51,
+                text: "What does 'affinity' mean?",
+                options: [
+                    "A measure of inhibiting potency of a drug",
+                    "A measure of how tightly a drug binds to plasma proteins",
+                    "A measure of how tightly a drug binds to a receptor",
+                    "A measure of bioavailability of a drug"
+                ],
+                correctAnswer: 2,
+                explanation: "Affinity refers to the strength of binding between a drug and its receptor, determining how readily the drug-receptor complex forms."
+            },
+            {
+                id: 52,
+                text: "Generally, which of the following is the correct order as dosage is increased?",
+                options: [
+                    "LD50 < ED50 < TD50",
+                    "ED50 < LD50 < TD50",
+                    "ED50 < TD50 < LD50",
+                    "LD50 < TD50 < ED50"
+                ],
+                correctAnswer: 2,
+                explanation: "Typically, effective dose (ED50) is lowest, followed by toxic dose (TD50), with lethal dose (LD50) being highest in safe drugs."
+            },
+            {
+                id: 53,
+                text: "What is true in relation to drug-receptors?",
+                options: [
+                    "All drug receptors are enzymes in brain tissue",
+                    "Partial agonists have low affinity for the receptor",
+                    "All drugs act through specific receptors",
+                    "All drug receptors are located on the surface of the target cells",
+                    "Agonists induce a conformational change in the receptor"
+                ],
+                correctAnswer: 4,
+                explanation: "Agonists bind to receptors and induce conformational changes that activate intracellular signaling pathways."
+            },
+            {
+                id: 54,
+                text: "Drug A in a dose of 10 mg produces same response as with 100 mg of a drug B?",
+                options: [
+                    "Drug A is 10 times more potent than drug B",
+                    "Both are equally potent",
+                    "Drug B is 10 times more potent than drug A",
+                    "Drug A is 10 times more efficacious than drug B",
+                    "Both are equally efficacious"
+                ],
+                correctAnswer: 0,
+                explanation: "Potency refers to the dose needed to produce an effect. Drug A requires 10x lower dose, so it's 10x more potent."
+            },
+            {
+                id: 55,
+                text: "All of the following about statements about efficacy and potency are true except?",
+                options: [
+                    "The ED50 is measure of drugs efficacy",
+                    "Efficacy is the a maximum effect of a drug",
+                    "Efficacy is usually a are important clinical consideration than potency",
+                    "All of them",
+                    "Potency is a comparative measure, refers to the different doses of two drugs that are needed to produce the same effect"
+                ],
+                correctAnswer: 0,
+                explanation: "ED50 measures potency (dose for 50% effect), not efficacy (maximal effect achievable)."
+            },
+            {
+                id: 56,
+                text: "Drug binds to a receptor to produce an effect opposite to that of an agonist is called?",
+                options: [
+                    "None of them",
+                    "Partial antagonist",
+                    "Inverse agonist",
+                    "Allosteric antagonist",
+                    "Physiological antagonist"
+                ],
+                correctAnswer: 2,
+                explanation: "Inverse agonists bind to receptors and produce effects opposite to agonists, reducing basal receptor activity."
+            },
+            {
+                id: 57,
+                text: "Biological effect... Drug A... Drug B... Drug C... Log drug concentration. Which statement is true?",
+                options: [
+                    "Drug A is less potent than Drug B",
+                    "Drug A has lower efficacy than Drug B",
+                    "Drug C is mostly likely to be approved for use",
+                    "Drug C is best administered orally",
+                    "Drug C shows lower potency than Drugs A and B"
+                ],
+                correctAnswer: 1,
+                explanation: "Based on typical dose-response curves, Drug A reaches lower maximal effect (efficacy) compared to Drug B.",
+                hasGraph: true
+            },
+            {
+                id: 58,
+                text: "Partial agonists can serve as competitive antagonists because?",
+                options: [
+                    "They show greater efficacy than endogenous agonists",
+                    "None of them",
+                    "Their effects on receptors are additive",
+                    "They displace endogenous agonists from receptor binding sites",
+                    "They mimic the actions of agonists"
+                ],
+                correctAnswer: 3,
+                explanation: "Partial agonists compete with full agonists for receptor binding sites, reducing the response to full agonists."
+            },
+            {
+                id: 59,
+                text: "Therapeutic index (TI) of a drug reflects its?",
+                options: [
+                    "Relative eating",
+                    "Relieving",
+                    "Duration of action",
+                    "Efficacy",
+                    "Efficacy and safety"
+                ],
+                correctAnswer: 4,
+                explanation: "Therapeutic index (TD50/ED50) indicates the safety margin between therapeutic and toxic doses."
+            },
+            {
+                id: 60,
+                text: "Tachyphylaxis refers to which of the following?",
+                options: [
+                    "Respondences decreased rapidly after maintenance of a drug",
+                    "Respondences increased rapidly after maintenance of a drug",
+                    "Respondences increased rapidly after administration of a drug",
+                    "Respondences decreased rapidly after administration of a drug"
+                ],
+                correctAnswer: 3,
+                explanation: "Tachyphylaxis is the rapid development of tolerance to a drug's effects after repeated administration."
+            },
+            // Questions 61-83 (Advanced Concepts)
+            {
+                id: 61,
+                text: "A drug is said to be potent when?",
+                options: [
+                    "It produces minimally needed effects",
+                    "It has widely transcealed tubes and less side effects",
+                    "It produces maximal response",
+                    "It has a rapid onset of action",
+                    "The amount needed to produce a certain response is low"
+                ],
+                correctAnswer: 4,
+                explanation: "Potency refers to the dose required to produce an effect - lower doses needed means higher potency."
+            },
+            {
+                id: 62,
+                text: "If a drug has a 'small therapeutic index' what does this mean?",
+                options: [
+                    "A bigger dose is required to get the drug affect",
+                    "None of them",
+                    "The drug is not effective",
+                    "There is a big different between the dose for the right effect and the dose to be toxic",
+                    "There is little difference between the dose for the right effect and the dose to be toxic"
+                ],
+                correctAnswer: 4,
+                explanation: "Small therapeutic index means toxic dose is close to therapeutic dose, requiring careful dosing and monitoring."
+            },
+            {
+                id: 63,
+                text: "Lab group has been evaluating the effects of 'Ultron' a new drug for the treatment of intractable hiccups. When administered over a wide concentration range, three dose response relationships were defined in test subjects. Using facial flushing as an unwanted toxic side effect, what would be the estimated therapeutic index for Ultron?",
+                options: [
+                    "100",
+                    "0.01",
+                    "1",
+                    "10"
+                ],
+                correctAnswer: 3,
+                explanation: "Based on typical dose-response curve analysis, the ratio of TD50 to ED50 appears to be approximately 10.",
+                hasGraph: true
+            },
+            {
+                id: 64,
+                text: "Pharmacodynamics include?",
+                options: [
+                    "None",
+                    "The step's and mechanism by which the biological effects are produced",
+                    "The factors that affect the safety and effectiveness of the agent",
+                    "All",
+                    "The biological effects produced by chemicals"
+                ],
+                correctAnswer: 3,
+                explanation: "Pharmacodynamics encompasses all aspects of drug effects including mechanisms, biological responses, and factors affecting drug action."
+            },
+            {
+                id: 65,
+                text: "Drug binds to a receptor to produce an effect opposite to that of an agents' is called?",
+                options: [
+                    "Abstract: antagonist",
+                    "Partial antagonist",
+                    "None of them",
+                    "Inverse agonist",
+                    "Physiological antagonist"
+                ],
+                correctAnswer: 3,
+                explanation: "Inverse agonists produce effects opposite to agonists by reducing basal receptor activity."
+            },
+            {
+                id: 66,
+                text: "Two drugs are shown in the following figure. Both are antibiotics used to treat bacterial pneumonia. Which of the following statements is correct about the figure shown next?",
+                options: [
+                    "Drug B has a lower EC50",
+                    "Drug A is less potent than Drug B",
+                    "Drug A should be given intravenously",
+                    "Drug B should be given intramuscularly",
+                    "Drug A has a lower EC50"
+                ],
+                correctAnswer: 4,
+                explanation: "Based on typical antibiotic dose-response curves, Drug A reaches 50% effect at lower concentration, indicating lower EC50 and higher potency.",
+                hasGraph: true
+            },
+            {
+                id: 67,
+                text: "Regarding pharmacology principles",
+                options: [
+                    "LD50 - 50% of the dose that kills most people",
+                    "EC50 is the concentration of agonist that results in maximal response in 50% of patients",
+                    "A partial agonist is always less potent than a full agonist",
+                    "Efficacy is the maximum response produced by a drug",
+                    "For the action of drugs, the more effective is the more potent drug"
+                ],
+                correctAnswer: 3,
+                explanation: "Efficacy refers to the maximal biological response a drug can produce, regardless of the dose required."
+            },
+            {
+                id: 68,
+                text: "Which of the following process is false?",
+                options: [
+                    "Stimulation of liver microsomal enzymes can require the dose increase of some drugs",
+                    "Microsomal oxidation results in an increase of ionization and water solubility of drug",
+                    "Low volume of distribution is common for lipophilic substances that easy penetration through barriers and widely distributing in tissue",
+                    "The most rapid eliminated drugs are those with high glomerular filtration rate and activity secreted but aren't passively reabsorbed"
+                ],
+                correctAnswer: 2,
+                explanation: "Lipophilic drugs typically have high volume of distribution due to extensive tissue penetration, not low Vd."
+            },
+            {
+                id: 69,
+                text: "A 45-year-old man is hospitalized with throat infection, he is being treated with IV antibiotic (ceftriaxone) injection, 1 g twice daily. Which of the following curves represent this dosage regemin?",
+                options: [
+                    "Cannot be determined",
+                    "Curve A",
+                    "Curve B + Curve C",
+                    "Curve B",
+                    "Curve C"
+                ],
+                correctAnswer: 3,
+                explanation: "IV administration twice daily produces peaks after each dose with troughs between doses, typically represented by Curve B in pharmacokinetic profiles.",
+                hasGraph: true
+            },
+            {
+                id: 70,
+                text: "Alkalinization of urine accelerate the excretion of?",
+                options: [
+                    "Aspirin by bicarbonate in distal tubule",
+                    "Aspirin by bicarbonate in bowman's capsule",
+                    "Aspirin by NH4CL in proximal tubule",
+                    "Aspirin by NH4CL in bowman's capsule"
+                ],
+                correctAnswer: 0,
+                explanation: "Alkaline urine (using bicarbonate) ionizes weak acids like aspirin, reducing tubular reabsorption and enhancing renal excretion."
+            },
+            {
+                id: 71,
+                text: "Glomerular filtration of a drug is affected by all the following except?",
+                options: [
+                    "Kidney blood supply",
+                    "Plasma protein binding",
+                    "Molecular size",
+                    "Lipid solubility"
+                ],
+                correctAnswer: 3,
+                explanation: "Glomerular filtration depends on molecular size, protein binding, and renal blood flow, but not lipid solubility."
+            },
+            {
+                id: 72,
+                text: "Loading dose of a drug is used to?",
+                options: [
+                    "Decrease the risk of drug toxicity",
+                    "Prolong the duration of action which decreases the frequency of administration",
+                    "Achieve steady state faster",
+                    "Decrease the number of doses that must be given"
+                ],
+                correctAnswer: 2,
+                explanation: "Loading doses rapidly achieve therapeutic concentrations, shortening the time to reach steady state."
+            },
+            {
+                id: 73,
+                text: "Drugs with high plasma protein binding?",
+                options: [
+                    "Delayed elimination from the body",
+                    "Decreased volume of distribution",
+                    "None of them",
+                    "Potential for drug interactions",
+                    "All of them"
+                ],
+                correctAnswer: 4,
+                explanation: "High protein binding delays elimination, reduces Vd, and increases potential for displacement interactions."
+            },
+            {
+                id: 74,
+                text: "Concentration of steady state could be changed when which of the following parameter is altered?",
+                options: [
+                    "All of them",
+                    "Inclusion rate for IV Infused medication",
+                    "Dosing interval",
+                    "Absorption rate",
+                    "Clearance rate"
+                ],
+                correctAnswer: 0,
+                explanation: "Steady-state concentration depends on dosing rate, interval, absorption, and clearance - changes in any affect Css."
+            },
+            {
+                id: 75,
+                text: "What is implied by «passive transport»?",
+                options: [
+                    "Transport against concentration gradient",
+                    "Engulf of drug by a cell membrane with a new vesicle formation",
+                    "Transport without energy consumption",
+                    "Transport of drugs through a membrane by means of diffusion"
+                ],
+                correctAnswer: 2,
+                explanation: "Passive transport moves drugs down concentration gradients without energy expenditure, primarily through diffusion."
+            },
+            {
+                id: 76,
+                text: "Which of the following tends to increase the volume of distribution of a drug?",
+                options: [
+                    "High plasma protein binding",
+                    "Low ionization at physiological pH values",
+                    "High lipid solubility",
+                    "High tissue protein binding"
+                ],
+                correctAnswer: 3,
+                explanation: "Tissue protein binding sequesters drugs in tissues, increasing apparent volume of distribution."
+            },
+            {
+                id: 77,
+                text: "Oral Bioavailability of drug refers to?",
+                options: [
+                    "Ratio of drug excreted unchanged in urine to that excreted as metabolites",
+                    "Ratio of oral to parenteral dose",
+                    "Ratio of orally administered drug to that excreted in the feces",
+                    "All",
+                    "Percentage of orally administered dose that reaches systemic circulation in the unchanged form"
+                ],
+                correctAnswer: 4,
+                explanation: "Bioavailability = (AUC oral / AUC IV) × 100%, representing the fraction of administered dose reaching systemic circulation unchanged."
+            },
+            {
+                id: 78,
+                text: "The penetration and concentration of an antibacterial agent in the CSF is particularly influenced by the following?",
+                options: [
+                    "Carrier mediated drugs",
+                    "Highly lipid soluble or carrier mediated",
+                    "All",
+                    "Highly lipid soluble drugs",
+                    "Protein binding of the drug"
+                ],
+                correctAnswer: 1,
+                explanation: "CSF penetration requires either high lipid solubility for passive diffusion or specific carrier-mediated transport systems."
+            },
+            {
+                id: 79,
+                text: "To calculate the volume of distribution (Vd) it is necessary to Know?",
+                options: [
+                    "Therapeutic range of the drug",
+                    "None of them",
+                    "All of them",
+                    "Concentration of substance in urine",
+                    "Initial drug plasma concentration"
+                ],
+                correctAnswer: 4,
+                explanation: "Vd = Dose / C0, where C0 is the initial plasma concentration after IV administration."
+            },
+            {
+                id: 80,
+                text: "If fixed dose of a drug (assume eliminated by first order kinetics) is administered at regular intervals, the time required to achieve a steady state plasma level depends only on the?",
+                options: [
+                    "Half-life of the drug",
+                    "Dose of the drug",
+                    "Volume of distribution",
+                    "Both half-life and dose",
+                    "Steady state concentration",
+                    "Dosing interval"
+                ],
+                correctAnswer: 0,
+                explanation: "Time to reach steady state depends only on elimination half-life (~5 half-lives), regardless of dose or dosing interval."
+            },
+            {
+                id: 81,
+                text: "What process reduces the proportion of active drug available in the circulation?",
+                options: [
+                    "Bioavailability",
+                    "Drug chewing",
+                    "Enteric coated mechanism",
+                    "First pass metabolism"
+                ],
+                correctAnswer: 3,
+                explanation: "First-pass metabolism in gut wall and liver reduces active drug reaching systemic circulation after oral administration."
+            },
+            {
+                id: 82,
+                text: "Production of active metabolites after metabolism can prolong the therapeutic response of the drug?",
+                options: [
+                    "False",
+                    "True"
+                ],
+                correctAnswer: 1,
+                explanation: "Active metabolites can extend drug action beyond the parent drug's elimination, prolonging therapeutic effects."
+            },
+            {
+                id: 83,
+                text: "In case of liver cirrhosis, t ½ is--- for paracetamol and should be used in?",
+                options: [
+                    "Decreased, higher doses",
+                    "Increased, higher doses",
+                    "Increased, lower doses",
+                    "Decreased, lower doses"
+                ],
+                correctAnswer: 2,
+                explanation: "Liver cirrhosis reduces metabolic capacity, increasing half-life and requiring lower doses to prevent toxicity."
+            },
+            // AI Generated Questions (84-100)
+            {
+                id: 84,
+                text: "A 72-year-old woman with atrial fibrillation and congestive heart failure (ejection fraction 30%) is stabilized on digoxin 0.125 mg daily. She is admitted with worsening heart failure and started on intravenous furosemide. On day 3, she develops nausea and visual disturbances. Her serum digoxin level is found to be 2.8 ng/mL (therapeutic range 0.5-2.0 ng/mL). What is the most probable pharmacokinetic mechanism for this toxicity?",
+                options: [
+                    "Furosemide displaced digoxin from tissue binding sites, increasing its volume of distribution",
+                    "Furosemide inhibited the P-glycoprotein transporter, reducing digoxin's renal secretion",
+                    "The diuresis caused hemoconcentration, leading to a falsely elevated serum digoxin level",
+                    "Furosemide induced hepatic cytochrome P450 enzymes, accelerating digoxin's metabolism to active metabolites"
+                ],
+                correctAnswer: 1,
+                explanation: "Furosemide inhibits renal P-glycoprotein, which normally secretes digoxin into urine. This inhibition reduces digoxin clearance, increasing serum levels and causing toxicity.",
+                aiGenerated: true
+            },
+            {
+                id: 85,
+                text: "A new chemotherapeutic agent, Drug X, is in Phase I trials. It is a large, hydrophilic molecule. Preclinical studies show its volume of distribution (Vd) is approximately equal to the plasma volume. What does this most specifically imply about Drug X?",
+                options: [
+                    "It has a high binding affinity for albumin and alpha-1 acid glycoprotein",
+                    "It is extensively distributed into deep tissue compartments, including adipose tissue",
+                    "Its clearance is primarily dependent on glomerular filtration rate",
+                    "It has poor tissue penetration and is largely confined to the vascular compartment"
+                ],
+                correctAnswer: 3,
+                explanation: "A Vd approximately equal to plasma volume (3-4L) indicates the drug cannot cross capillary walls effectively and remains in the vascular compartment.",
+                aiGenerated: true
+            },
+            {
+                id: 86,
+                text: "A patient with a severe gram-negative bacterial infection is being treated with two antibiotics: a concentration-dependent aminoglycoside and a time-dependent beta-lactam. The team aims to optimize the dosing strategy based on pharmacodynamic principles. Which of the following regimens best aligns with these principles?",
+                options: [
+                    "Administer both drugs via continuous intravenous infusion to maintain a constant serum level",
+                    "Administer the aminoglycoside as a single large daily dose and the beta-lactam in frequent, divided doses",
+                    "Administer both drugs in frequent, divided doses to minimize peak concentration-related toxicity",
+                    "Administer the beta-lactam as a single large daily dose and the aminoglycoside in frequent, divided doses"
+                ],
+                correctAnswer: 1,
+                explanation: "Aminoglycosides are concentration-dependent killers (Cmax/MIC ratio important), so single daily dosing optimizes efficacy. Beta-lactams are time-dependent (T>MIC important), requiring frequent dosing.",
+                aiGenerated: true
+            },
+            {
+                id: 87,
+                text: "A 45-year-old man with a history of epilepsy is being treated with phenytoin. He develops a systemic fungal infection and is started on voriconazole. After 4 days, he develops clinical signs of phenytoin toxicity (nystagmus, ataxia). Measurement of serum phenytoin reveals a total concentration of 28 mg/L (therapeutic range 10-20 mg/L). What is the most likely drug interaction?",
+                options: [
+                    "Voriconazole is a potent enzyme inducer and increased the clearance of phenytoin",
+                    "Voriconazole and phenytoin compete for the same plasma protein binding sites, increasing free phenytoin",
+                    "Both drugs are metabolized by CYP2C9, and voriconazole inhibits its activity, reducing phenytoin metabolism",
+                    "Phenytoin induced the metabolism of voriconazole, reducing its efficacy and causing the fungal infection to worsen"
+                ],
+                correctAnswer: 2,
+                explanation: "Both phenytoin and voriconazole are metabolized by CYP2C9. Voriconazole is a potent inhibitor of this enzyme, reducing phenytoin metabolism and causing toxicity.",
+                aiGenerated: true
+            },
+            {
+                id: 88,
+                text: "A research laboratory is characterizing a new drug, Compound Z, for hypertension. In isolated tissue experiments, Compound Z binds to the angiotensin II receptor but produces only a 30% maximal response compared to angiotensin II itself. When administered after a maximal dose of angiotensin II, it reduces the response to the agonist. Compound Z is best classified as a(n):",
+                options: [
+                    "Full agonist with low potency",
+                    "Irreversible antagonist",
+                    "Partial agonist",
+                    "Inverse agonist"
+                ],
+                correctAnswer: 2,
+                explanation: "Partial agonists produce submaximal responses and can act as competitive antagonists by occupying receptors without full activation.",
+                aiGenerated: true
+            },
+            {
+                id: 89,
+                text: "A patient with chronic kidney disease (Stage 4, eGFR 25 mL/min) requires a new medication for a chronic condition. The drug in question is eliminated primarily by renal excretion of unchanged drug and has a narrow therapeutic index. Its pharmacokinetics follow a one-compartment model with first-order elimination. In this patient, compared to a patient with normal renal function, you would expect:",
+                options: [
+                    "A decreased volume of distribution and a shorter half-life",
+                    "An increased volume of distribution and a longer half-life",
+                    "An unchanged volume of distribution and a longer half-life",
+                    "An unchanged volume of distribution and a shorter half-life"
+                ],
+                correctAnswer: 2,
+                explanation: "Renal impairment reduces clearance but doesn't affect volume of distribution. With reduced CL and unchanged Vd, half-life (t½ = 0.693 × Vd / CL) increases.",
+                aiGenerated: true
+            },
+            {
+                id: 90,
+                text: "A new opioid analgesic, Drug Y, is found to have a therapeutic index (TI) of 2, while morphine has a TI of 70. Which of the following interpretations of this data is most accurate?",
+                options: [
+                    "Drug Y is 35 times more potent than morphine",
+                    "Drug Y is a partial agonist, while morphine is a full agonist",
+                    "The margin of safety for Drug Y is significantly narrower than for morphine",
+                    "The efficacy of Drug Y is greater than that of morphine"
+                ],
+                correctAnswer: 2,
+                explanation: "Therapeutic index = TD50/ED50. A low TI (2) indicates a narrow safety margin, meaning toxic doses are close to therapeutic doses.",
+                aiGenerated: true
+            },
+            {
+                id: 91,
+                text: "Which of the following graphs represents the therapeutic window of a drug?",
+                options: [
+                    "Graph showing a narrow range between minimum therapeutic concentration and minimum toxic concentration",
+                    "Graph showing exponential drug elimination over time",
+                    "Graph showing first-order vs zero-order kinetics",
+                    "Graph showing drug absorption rates for different formulations"
+                ],
+                correctAnswer: 0,
+                explanation: "The therapeutic window is the concentration range between minimum effective concentration and minimum toxic concentration, typically shown on a plasma concentration vs time graph.",
+                aiGenerated: true,
+                hasGraph: true
+            },
+            {
+                id: 92,
+                text: "Which graph best illustrates first-order elimination kinetics?",
+                options: [
+                    "A straight line when plasma concentration is plotted against time",
+                    "A curve that shows exponential decay when plasma concentration is plotted against time",
+                    "A horizontal line when plasma concentration is plotted against time",
+                    "A curve that shows zero-order elimination characteristics"
+                ],
+                correctAnswer: 1,
+                explanation: "First-order elimination shows exponential decay where a constant fraction of drug is eliminated per unit time.",
+                aiGenerated: true,
+                hasGraph: true
+            },
+            {
+                id: 93,
+                text: "The following diagram represents which type of receptor?",
+                options: [
+                    "Ligand-gated ion channel",
+                    "G-protein coupled receptor", 
+                    "Enzyme-linked receptor",
+                    "Intracellular receptor"
+                ],
+                correctAnswer: 1,
+                explanation: "The diagram shows the characteristic seven transmembrane domain structure of G-protein coupled receptors.",
+                aiGenerated: true,
+                hasGraph: true
+            },
+            {
+                id: 94,
+                text: "Which of the following dose-response curves represents a partial agonist?",
+                options: [
+                    "Curve that reaches the same maximum as full agonist but at higher doses",
+                    "Curve that reaches a lower maximum than full agonist",
+                    "Curve that is parallel to full agonist but shifted to the right",
+                    "Curve that shows no response at any concentration"
+                ],
+                correctAnswer: 1,
+                explanation: "Partial agonists produce submaximal responses (lower efficacy) compared to full agonists, regardless of dose.",
+                aiGenerated: true,
+                hasGraph: true
+            },
+            {
+                id: 95,
+                text: "The diagram below illustrates which pharmacokinetic concept?",
+                options: [
+                    "First-pass metabolism",
+                    "Enterohepatic circulation",
+                    "Active tubular secretion",
+                    "Plasma protein binding displacement"
+                ],
+                correctAnswer: 1,
+                explanation: "The diagram shows drug excretion in bile, reabsorption from intestine, and return to liver - characteristic of enterohepatic circulation.",
+                aiGenerated: true,
+                hasGraph: true
+            },
+            {
+                id: 96,
+                text: "A drug with a half-life of 24 hours is administered as a continuous intravenous infusion to a patient. How long will it take for the drug to reach 94% of its eventual steady-state concentration?",
+                options: [
+                    "48 hours",
+                    "72 hours", 
+                    "96 hours",
+                    "120 hours"
+                ],
+                correctAnswer: 2,
+                explanation: "It takes approximately 4 half-lives to reach 94% of steady state (4 × 24 = 96 hours).",
+                aiGenerated: true
+            },
+            {
+                id: 97,
+                text: "A beta-blocker, Drug C, is known to be a competitive antagonist at beta-1 adrenergic receptors. In a patient with a high level of circulating endogenous catecholamines, administration of Drug C would be expected to:",
+                options: [
+                    "Cause a non-parallel rightward shift of the catecholamine dose-response curve with suppression of the maximal response",
+                    "Cause a parallel rightward shift of the catecholamine dose-response curve without suppressing the maximal response",
+                    "Act as an inverse agonist and actively reduce the basal heart rate below normal levels",
+                    "Have no effect because the endogenous agonists would displace it from the receptor"
+                ],
+                correctAnswer: 1,
+                explanation: "Competitive antagonists cause parallel rightward shifts of agonist dose-response curves without reducing maximal efficacy.",
+                aiGenerated: true
+            },
+            {
+                id: 98,
+                text: "A drug is administered as an intravenous bolus. Its elimination is best described by Michaelis-Menten kinetics with a Km close to the therapeutic plasma concentration. If the dose is doubled, which of the following best describes the expected change in pharmacokinetics?",
+                options: [
+                    "The area under the curve (AUC) will increase proportionally to the dose",
+                    "The half-life will remain constant",
+                    "The clearance of the drug will increase",
+                    "The half-life will increase, and the AUC will increase more than proportionally to the dose"
+                ],
+                correctAnswer: 3,
+                explanation: "With Michaelis-Menten kinetics near Km, doubling the dose saturates elimination pathways, increasing half-life and causing disproportionate AUC increase.",
+                aiGenerated: true
+            },
+            {
+                id: 99,
+                text: "A patient with Pseudomonas aeruginosa bacteremia is being treated with an aminoglycoside. The pharmacodynamic parameter that best correlates with the efficacy of this drug class is the:",
+                options: [
+                    "Percentage of the dosing interval that the serum concentration remains above the Minimum Inhibitory Concentration (MIC)",
+                    "Ratio of the peak serum concentration to the MIC (Cmax/MIC)",
+                    "Ratio of the area under the concentration-time curve to the MIC (AUC/MIC)", 
+                    "Trough serum concentration (Cmin)"
+                ],
+                correctAnswer: 1,
+                explanation: "Aminoglycosides are concentration-dependent killers where Cmax/MIC ratio best predicts bactericidal efficacy.",
+                aiGenerated: true
+            },
+            {
+                id: 100,
+                text: "A novel drug, 'Neurostabil,' is developed for neuropathic pain. It is found to bind to a novel receptor site on voltage-gated sodium channels, preventing channel opening without competing with the natural ligand (tetrodotoxin) for its binding site. 'Neurostabil' is best classified as a(n):",
+                options: [
+                    "Chemical antagonist",
+                    "Non-competitive antagonist",
+                    "Partial agonist",
+                    "Allosteric modulator"
+                ],
+                correctAnswer: 1,
+                explanation: "Binding to a different site than the natural ligand and preventing channel function characterizes non-competitive antagonism.",
+                aiGenerated: true
+            }
+        ];
+
+        // DOM elements
+        const settingsPanel = document.getElementById('settingsPanel');
+        const testContainer = document.getElementById('testContainer');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const errorPage = document.getElementById('errorPage');
+        const startTestBtn = document.getElementById('startTest');
+        const submitTestBtn = document.getElementById('submitTest');
+        const restartTestBtn = document.getElementById('restartTest');
+        const questionCountSelect = document.getElementById('questionCount');
+        const questionsList = document.getElementById('questionsList');
+        const resultsList = document.getElementById('resultsList');
+        const timerDisplay = document.getElementById('timer');
+        const progressInfo = document.getElementById('progressInfo');
+        const progressBar = document.getElementById('progressBar');
+        const pageInfo = document.getElementById('pageInfo');
+        const prevPageBtn = document.getElementById('prevPage');
+        const nextPageBtn = document.getElementById('nextPage');
+        const correctCount = document.getElementById('correctCount');
+        const incorrectCount = document.getElementById('incorrectCount');
+        const unansweredCount = document.getElementById('unansweredCount');
+        const scorePercent = document.getElementById('scorePercent');
+
+        // Test state variables
+        let selectedQuestions = [];
+        let userAnswers = {};
+        let timeLeft = 0;
+        let timerInterval;
+        let totalTime = 0;
+        let currentPage = 1;
+        let questionsPerPage = 10;
+        let totalPages = 1;
+        let timeWarningShown = false;
+
+        // Start test button event listener
+        startTestBtn.addEventListener('click', startTest);
+
+        // Submit test button event listener
+        submitTestBtn.addEventListener('click', submitTest);
+
+        // Restart test button event listener
+        restartTestBtn.addEventListener('click', restartTest);
+
+        // Navigation button event listeners
+        prevPageBtn.addEventListener('click', () => changePage(currentPage - 1));
+        nextPageBtn.addEventListener('click', () => changePage(currentPage + 1));
+
+        // Function to start the test
+        function startTest() {
+            const questionCountValue = questionCountSelect.value;
+            let numQuestions;
+            
+            if (questionCountValue === '100') {
+                numQuestions = questionPool.length;
+            } else {
+                numQuestions = parseInt(questionCountValue);
+            }
+            
+            // Select random questions
+            selectedQuestions = getRandomQuestions(numQuestions);
+            
+            // Calculate total time (30 seconds per question)
+            totalTime = numQuestions * 30;
+            timeLeft = totalTime;
+            
+            // Reset user answers
+            userAnswers = {};
+            
+            // Calculate total pages
+            totalPages = Math.ceil(selectedQuestions.length / questionsPerPage);
+            currentPage = 1;
+            
+            // Display questions
+            displayQuestions(currentPage);
+            
+            // Start timer
+            startTimer();
+            
+            // Show test container, hide settings
+            settingsPanel.style.display = 'none';
+            testContainer.style.display = 'block';
+            resultsContainer.style.display = 'none';
+            errorPage.style.display = 'none';
+            
+            // Update progress info
+            updateProgressInfo();
+            
+            // Reset warning flag
+            timeWarningShown = false;
+        }
+
+        // Function to get random questions from the pool
+        function getRandomQuestions(count) {
+            const shuffled = [...questionPool].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+
+        // Function to display questions for a specific page
+        function displayQuestions(page) {
+            questionsList.innerHTML = '';
+            
+            const startIndex = (page - 1) * questionsPerPage;
+            const endIndex = Math.min(startIndex + questionsPerPage, selectedQuestions.length);
+            const pageQuestions = selectedQuestions.slice(startIndex, endIndex);
+            
+            pageQuestions.forEach((question, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                
+                let optionsHTML = '';
+                question.options.forEach((option, optIndex) => {
+                    const letter = String.fromCharCode(97 + optIndex);
+                    optionsHTML += `
+                        <div class="option">
+                            <input type="radio" id="q${question.id}_${optIndex}" name="q${question.id}" value="${optIndex}" ${userAnswers[question.id] === optIndex ? 'checked' : ''}>
+                            <span class="option-label">${letter}.</span>
+                            <div class="option-text">${option}</div>
+                        </div>
+                    `;
+                });
+                
+                // Add graph if needed
+                let graphHTML = '';
+                if (question.hasGraph) {
+                    graphHTML = createGraphForQuestion(question);
+                }
+                
+                questionElement.innerHTML = `
+                    <div class="question-text">
+                        Question ${startIndex + index + 1}: ${question.text}
+                        ${question.aiGenerated ? '<span class="ai-generated">AI Generated</span>' : ''}
+                    </div>
+                    ${graphHTML}
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                `;
+                
+                questionsList.appendChild(questionElement);
+                
+                // Add event listeners to radio buttons
+                question.options.forEach((option, optIndex) => {
+                    const radioBtn = document.getElementById(`q${question.id}_${optIndex}`);
+                    radioBtn.addEventListener('change', function() {
+                        userAnswers[question.id] = optIndex;
+                        updateProgressInfo();
+                    });
+                });
+            });
+            
+            // Update page info
+            pageInfo.textContent = `Page ${page} of ${totalPages}`;
+            
+            // Update navigation buttons
+            prevPageBtn.style.display = page > 1 ? 'block' : 'none';
+            nextPageBtn.style.display = page < totalPages ? 'block' : 'none';
+            submitTestBtn.style.display = page === totalPages ? 'block' : 'none';
+        }
+
+        // Function to create graphs for questions
+        function createGraphForQuestion(question) {
+            const graphContainer = document.createElement('div');
+            graphContainer.className = 'graph-container';
+            
+            const canvas = document.createElement('canvas');
+            canvas.width = 400;
+            canvas.height = 300;
+            
+            graphContainer.innerHTML = `
+                <div class="graph-title">Relevant Pharmacological Concept</div>
+                <canvas id="chart-${question.id}" width="400" height="300"></canvas>
+            `;
+            
+            // Initialize chart after DOM insertion
+            setTimeout(() => {
+                const ctx = document.getElementById(`chart-${question.id}`).getContext('2d');
+                
+                if (question.id === 91 || question.text.includes('therapeutic window')) {
+                    // Therapeutic window chart
+                    new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: ['0', '2', '4', '6', '8', '10', '12', '14', '16', '18', '20', '22', '24'],
+                            datasets: [{
+                                label: 'Plasma Concentration',
+                                data: [0, 1.2, 2.8, 4.5, 5.8, 6.2, 5.5, 4.8, 4.2, 3.8, 3.2, 2.5, 1.8],
+                                borderColor: '#3498db',
+                                backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                                tension: 0.4,
+                                fill: true
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'Therapeutic Window Concept'
+                                },
+                                annotation: {
+                                    annotations: {
+                                        line1: {
+                                            type: 'line',
+                                            yMin: 2,
+                                            yMax: 2,
+                                            borderColor: '#27ae60',
+                                            borderWidth: 2,
+                                            label: {
+                                                display: true,
+                                                content: 'Therapeutic Level',
+                                                position: 'start'
+                                            }
+                                        },
+                                        line2: {
+                                            type: 'line',
+                                            yMin: 6,
+                                            yMax: 6,
+                                            borderColor: '#e74c3c',
+                                            borderWidth: 2,
+                                            label: {
+                                                display: true,
+                                                content: 'Toxic Level',
+                                                position: 'start'
+                                            }
+                                        },
+                                        box1: {
+                                            type: 'box',
+                                            yMin: 2,
+                                            yMax: 6,
+                                            backgroundColor: 'rgba(39, 174, 96, 0.1)',
+                                            borderColor: 'rgba(39, 174, 96, 0.3)',
+                                            borderWidth: 1,
+                                            label: {
+                                                display: true,
+                                                content: 'Therapeutic Window',
+                                                position: 'center'
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    title: {
+                                        display: true,
+                                        text: 'Plasma Concentration (mg/L)'
+                                    }
+                                },
+                                x: {
+                                    title: {
+                                        display: true,
+                                        text: 'Time (hours)'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                } else if (question.id === 92 || question.text.includes('first-order')) {
+                    // First-order kinetics chart
+                    new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: ['0', '1', '2', '3', '4', '5', '6'],
+                            datasets: [{
+                                label: 'First-Order Elimination',
+                                data: [100, 50, 25, 12.5, 6.25, 3.125, 1.5625],
+                                borderColor: '#e74c3c',
+                                backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                                tension: 0.4,
+                                fill: true
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'First-Order Elimination Kinetics'
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    type: 'logarithmic',
+                                    title: {
+                                        display: true,
+                                        text: 'Drug Concentration (log scale)'
+                                    }
+                                },
+                                x: {
+                                    title: {
+                                        display: true,
+                                        text: 'Time (half-lives)'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                } else if (question.id === 47 || question.text.includes('dose-response curves')) {
+                    // Dose-response curves for different drug types
+                    new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: ['1', '2', '3', '4', '5', '6', '7'],
+                            datasets: [
+                                {
+                                    label: 'Full Agonist (A)',
+                                    data: [10, 30, 60, 85, 95, 98, 100],
+                                    borderColor: '#3498db',
+                                    tension: 0.4
+                                },
+                                {
+                                    label: 'Partial Agonist (B)',
+                                    data: [5, 15, 35, 55, 65, 70, 70],
+                                    borderColor: '#27ae60',
+                                    tension: 0.4
+                                },
+                                {
+                                    label: 'Antagonist (C)',
+                                    data: [0, 0, 0, 0, 0, 0, 0],
+                                    borderColor: '#e74c3c',
+                                    tension: 0.4
+                                },
+                                {
+                                    label: 'Inverse Agonist (D)',
+                                    data: [-5, -15, -25, -30, -30, -30, -30],
+                                    borderColor: '#f39c12',
+                                    tension: 0.4
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'Dose-Response Curves for Different Drug Types'
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    title: {
+                                        display: true,
+                                        text: 'Response (%)'
+                                    }
+                                },
+                                x: {
+                                    title: {
+                                        display: true,
+                                        text: 'Log Drug Concentration'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                } else if (question.id === 57 || question.text.includes('Drug A... Drug B... Drug C')) {
+                    // Comparative dose-response curves
+                    new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: ['1', '2', '3', '4', '5', '6'],
+                            datasets: [
+                                {
+                                    label: 'Drug A',
+                                    data: [10, 25, 45, 60, 70, 75],
+                                    borderColor: '#3498db',
+                                    tension: 0.4
+                                },
+                                {
+                                    label: 'Drug B',
+                                    data: [5, 20, 50, 80, 95, 100],
+                                    borderColor: '#27ae60',
+                                    tension: 0.4
+                                },
+                                {
+                                    label: 'Drug C',
+                                    data: [2, 8, 20, 40, 65, 85],
+                                    borderColor: '#e74c3c',
+                                    tension: 0.4
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'Comparative Drug Efficacy and Potency'
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    title: {
+                                        display: true,
+                                        text: 'Biological Effect (%)'
+                                    }
+                                },
+                                x: {
+                                    title: {
+                                        display: true,
+                                        text: 'Log Drug Concentration'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                } else if (question.id === 63 || question.text.includes('Ultron')) {
+                    // Therapeutic index calculation
+                    new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: ['1', '2', '3', '4', '5', '6', '7', '8'],
+                            datasets: [
+                                {
+                                    label: 'Hiccups Suppressed',
+                                    data: [10, 25, 50, 75, 90, 95, 98, 99],
+                                    borderColor: '#3498db',
+                                    tension: 0.4
+                                },
+                                {
+                                    label: 'Facial Flushing',
+                                    data: [0, 5, 15, 35, 60, 80, 92, 98],
+                                    borderColor: '#e74c3c',
+                                    tension: 0.4
+                                },
+                                {
+                                    label: 'Vomiting',
+                                    data: [0, 0, 5, 15, 35, 60, 80, 95],
+                                    borderColor: '#f39c12',
+                                    tension: 0.4
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'Dose-Response Relationships for Ultron'
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    title: {
+                                        display: true,
+                                        text: '% Patients Responding'
+                                    }
+                                },
+                                x: {
+                                    title: {
+                                        display: true,
+                                        text: 'Plasma Drug Concentration'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                } else if (question.id === 66 || question.text.includes('antibiotics')) {
+                    // Antibiotic dose-response comparison
+                    new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: ['1', '2', '3', '4', '5', '6'],
+                            datasets: [
+                                {
+                                    label: 'Drug A',
+                                    data: [10, 30, 60, 85, 95, 98],
+                                    borderColor: '#3498db',
+                                    tension: 0.4
+                                },
+                                {
+                                    label: 'Drug B',
+                                    data: [5, 15, 35, 65, 85, 95],
+                                    borderColor: '#e74c3c',
+                                    tension: 0.4
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'Antibiotic Efficacy Comparison'
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    title: {
+                                        display: true,
+                                        text: 'Percentage of Enrolled Infants'
+                                    }
+                                },
+                                x: {
+                                    title: {
+                                        display: true,
+                                        text: '[Drug]'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                } else if (question.id === 69 || question.text.includes('ceftriaxone')) {
+                    // IV dosing regimen curves
+                    new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: ['0', '2', '4', '6', '8', '10', '12', '14', '16', '18', '20', '22', '24'],
+                            datasets: [
+                                {
+                                    label: 'Curve A (Single Dose)',
+                                    data: [0, 8, 15, 12, 9, 7, 5, 4, 3, 2, 1.5, 1, 0.5],
+                                    borderColor: '#3498db',
+                                    tension: 0.4
+                                },
+                                {
+                                    label: 'Curve B (Twice Daily)',
+                                    data: [0, 8, 15, 12, 9, 7, 15, 12, 9, 7, 15, 12, 9],
+                                    borderColor: '#27ae60',
+                                    tension: 0.4
+                                },
+                                {
+                                    label: 'Curve C (Continuous Infusion)',
+                                    data: [0, 4, 8, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
+                                    borderColor: '#e74c3c',
+                                    tension: 0.4
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'IV Antibiotic Dosing Regimens'
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    title: {
+                                        display: true,
+                                        text: 'Plasma Concentration (mg/L)'
+                                    }
+                                },
+                                x: {
+                                    title: {
+                                        display: true,
+                                        text: 'Time (hours)'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                } else if (question.id === 93 || question.text.includes('diagram represents')) {
+                    // Receptor types diagram
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['Ligand-gated', 'GPCR', 'Enzyme-linked', 'Intracellular'],
+                            datasets: [{
+                                label: 'Signal Transduction Speed',
+                                data: [95, 70, 50, 20],
+                                backgroundColor: [
+                                    '#3498db',
+                                    '#27ae60',
+                                    '#e74c3c',
+                                    '#f39c12'
+                                ]
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'Receptor Types and Response Times'
+                                },
+                                legend: {
+                                    display: false
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    title: {
+                                        display: true,
+                                        text: 'Response Speed (%)'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                } else if (question.id === 94 || question.text.includes('partial agonist')) {
+                    // Partial agonist dose-response
+                    new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: ['1', '2', '3', '4', '5', '6'],
+                            datasets: [
+                                {
+                                    label: 'Full Agonist',
+                                    data: [10, 30, 60, 85, 95, 100],
+                                    borderColor: '#3498db',
+                                    tension: 0.4
+                                },
+                                {
+                                    label: 'Partial Agonist',
+                                    data: [5, 20, 45, 65, 75, 75],
+                                    borderColor: '#e74c3c',
+                                    tension: 0.4
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'Full vs Partial Agonist Dose-Response'
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    title: {
+                                        display: true,
+                                        text: 'Response (%)'
+                                    }
+                                },
+                                x: {
+                                    title: {
+                                        display: true,
+                                        text: 'Log Drug Concentration'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                } else if (question.id === 95 || question.text.includes('pharmacokinetic concept')) {
+                    // Enterohepatic circulation
+                    new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: ['0', '2', '4', '6', '8', '10', '12', '14', '16', '18', '20', '22', '24'],
+                            datasets: [{
+                                label: 'Plasma Concentration with Enterohepatic Circulation',
+                                data: [100, 85, 72, 60, 65, 70, 62, 55, 58, 60, 55, 50, 45],
+                                borderColor: '#3498db',
+                                backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                                tension: 0.4,
+                                fill: true
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'Enterohepatic Circulation - Prolonged Elimination'
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    title: {
+                                        display: true,
+                                        text: 'Plasma Concentration (%)'
+                                    }
+                                },
+                                x: {
+                                    title: {
+                                        display: true,
+                                        text: 'Time (hours)'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }, 100);
+            
+            return graphContainer.outerHTML;
+        }
+
+        // Function to change page
+        function changePage(page) {
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            displayQuestions(currentPage);
+        }
+
+        // Function to start the timer
+        function startTimer() {
+            clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                
+                // Update timer display
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                
+                // Add warning class if less than 5 minutes remaining
+                if (timeLeft <= 300 && !timeWarningShown) {
+                    timerDisplay.classList.add('time-warning');
+                    timeWarningShown = true;
+                }
+                
+                timerDisplay.textContent = `Time: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // Update progress bar
+                const progressPercent = ((totalTime - timeLeft) / totalTime) * 100;
+                progressBar.style.width = `${progressPercent}%`;
+                
+                // If time is up, show error page
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    showErrorPage();
+                }
+            }, 1000);
+        }
+
+        // Function to show error page
+        function showErrorPage() {
+            testContainer.style.display = 'none';
+            resultsContainer.style.display = 'none';
+            settingsPanel.style.display = 'none';
+            errorPage.style.display = 'block';
+        }
+
+        // Function to update progress information
+        function updateProgressInfo() {
+            const answeredCount = Object.keys(userAnswers).length;
+            progressInfo.textContent = `Question ${answeredCount + 1} of ${selectedQuestions.length}`;
+        }
+
+        // Function to submit the test
+        function submitTest() {
+            clearInterval(timerInterval);
+            
+            // Calculate score
+            let correctCountValue = 0;
+            let unansweredCountValue = 0;
+            
+            selectedQuestions.forEach(question => {
+                if (userAnswers[question.id] === undefined) {
+                    unansweredCountValue++;
+                } else if (userAnswers[question.id] === question.correctAnswer) {
+                    correctCountValue++;
+                }
+            });
+            
+            const incorrectCountValue = selectedQuestions.length - correctCountValue - unansweredCountValue;
+            const score = (correctCountValue / selectedQuestions.length) * 100;
+            
+            // Update stats
+            correctCount.textContent = correctCountValue;
+            incorrectCount.textContent = incorrectCountValue;
+            unansweredCount.textContent = unansweredCountValue;
+            scorePercent.textContent = `${score.toFixed(1)}%`;
+            
+            // Display results
+            displayResults(score, correctCountValue, unansweredCountValue);
+            
+            // Show results container, hide test container
+            testContainer.style.display = 'none';
+            resultsContainer.style.display = 'block';
+        }
+
+        // Function to display results
+        function displayResults(score, correctCountValue, unansweredCountValue) {
+            const incorrectCountValue = selectedQuestions.length - correctCountValue - unansweredCountValue;
+            
+            // Display detailed results
+            resultsList.innerHTML = '';
+            
+            selectedQuestions.forEach((question, index) => {
+                const userAnswer = userAnswers[question.id];
+                const isCorrect = userAnswer === question.correctAnswer;
+                const isAnswered = userAnswer !== undefined;
+                
+                let resultClass = '';
+                let statusText = '';
+                
+                if (!isAnswered) {
+                    resultClass = 'unanswered-question';
+                    statusText = '<span class="unanswered">Unanswered</span>';
+                } else if (isCorrect) {
+                    resultClass = 'correct-answer';
+                    statusText = '<span class="correct">Correct</span>';
+                } else {
+                    resultClass = 'wrong-answer';
+                    statusText = '<span class="incorrect">Incorrect</span>';
+                }
+                
+                const resultElement = document.createElement('div');
+                resultElement.className = `result-item ${resultClass}`;
+                
+                let userAnswerText = 'Not answered';
+                if (isAnswered) {
+                    const letter = String.fromCharCode(97 + userAnswer);
+                    userAnswerText = `${letter}. ${question.options[userAnswer]}`;
+                }
+                
+                const correctAnswerLetter = String.fromCharCode(97 + question.correctAnswer);
+                const correctAnswerText = `${correctAnswerLetter}. ${question.options[question.correctAnswer]}`;
+                
+                resultElement.innerHTML = `
+                    <div class="question-text">
+                        <strong>Question ${index + 1}:</strong> ${question.text}
+                        ${question.aiGenerated ? '<span class="ai-generated">AI Generated</span>' : ''}
+                    </div>
+                    <div>
+                        <strong>Your answer:</strong> ${userAnswerText}
+                    </div>
+                    <div>
+                        <strong>Correct answer:</strong> ${correctAnswerText}
+                    </div>
+                    <div class="explanation">
+                        <strong>Explanation:</strong> ${question.explanation}
+                    </div>
+                    <div style="margin-top: 10px;">${statusText}</div>
+                `;
+                
+                resultsList.appendChild(resultElement);
+            });
+        }
+
+        // Function to restart the test
+        function restartTest() {
+            settingsPanel.style.display = 'block';
+            testContainer.style.display = 'none';
+            resultsContainer.style.display = 'none';
+            errorPage.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
